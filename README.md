@@ -2,6 +2,8 @@
 
 **TL;DR:** One screen that tells CrunchCo's warehouse manager what to do first on a Monday morning in December. It runs on InterSystems Supply Chain Orchestrator (SCO): it loads the Holiday Rush data into the SCO data model and turns it into a ranked to-do list. The list says which supplier to call about which part, which late store orders can ship today, which lots to pick, and when damp air is coming. It covers all four contest tasks: supplier on-time KPI, next-expiring lot API, humidity alerts that raise SCO issues, and a one-screen warehouse dashboard. Start it with `docker compose up -d --build` and open http://localhost:52773 (login `superuser` / `SYS`).
 
+![Sam's Monday Desk](docs/dashboard-top.jpg)
+
 
 
 ## Why Sam would use it on Monday
