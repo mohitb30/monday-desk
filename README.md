@@ -4,6 +4,8 @@
 
 ![Sam's Monday Desk](docs/dashboard-top.jpg)
 
+Demo video (2 minutes): https://youtu.be/v6ffq-AqaNQ
+
 
 
 ## Why Sam would use it on Monday
