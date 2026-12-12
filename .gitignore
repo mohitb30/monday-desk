@@ -1,0 +1,4 @@
+webgateway/durable/*
+!webgateway/durable/.gitkeep
+.DS_Store
+dataset/*.csv

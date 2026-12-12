@@ -1,0 +1,8 @@
+zn "%SYS"
+do ##class(Security.Users).UnExpireUserPasswords("*")
+zn "SC"
+set sc = $system.OBJ.LoadDir("/opt/monday/src", "ck", , 1)
+if 'sc do $system.OBJ.DisplayError(sc) do $system.Process.Terminate(, 1)
+set sc = ##class(MondayDesk.Setup).Run()
+if 'sc do $system.OBJ.DisplayError(sc) do $system.Process.Terminate(, 1)
+halt
