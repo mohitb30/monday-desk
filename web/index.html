@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam's Monday Desk &middot; CrunchCo</title>
+<style>
+  :root {
+    --bg: #f6f3ee; --card: #ffffff; --ink: #1f2328; --muted: #6b6f76; --line: #e6e1d8;
+    --red: #c0392b; --red-bg: #fbeceb; --amber: #b7791f; --amber-bg: #fdf4e3; --green: #2f7d4f; --green-bg: #e9f5ee;
+    --accent: #7a2e2e; --blue: #2c5f8a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 28px; background: #2b1d1d; color: #fff; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: .2px; }
+  header .sub { color: #e3d6cc; font-size: 13px; }
+  header .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  header input, header select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid #6b5a5a; background: #3a2a2a; color: #fff; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: #fff; padding: 6px 12px; color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  header button { background: #4a3535; color: #fff; border-color: #6b5a5a; }
+  main { padding: 20px 28px 40px; max-width: 1440px; margin: 0 auto; }
+  .grid { display: grid; gap: 16px; }
+  .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .two { grid-template-columns: 3fr 2fr; }
+  .halves { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, 1fr); } .two, .halves { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  .card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 650; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .card h2 small { font-weight: 400; color: var(--muted); font-size: 12px; }
+  section { margin-top: 16px; }
+  .kpi { border-left: 4px solid var(--line); }
+  .kpi .label { color: var(--muted); font-size: 12px; }
+  .kpi .value { font-size: 28px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .kpi .note { font-size: 12px; color: var(--muted); }
+  .kpi.red { border-left-color: var(--red); } .kpi.red .value { color: var(--red); }
+  .kpi.amber { border-left-color: var(--amber); } .kpi.amber .value { color: var(--amber); }
+  .kpi.green { border-left-color: var(--green); } .kpi.green .value { color: var(--green); }
+  ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: a; }
+  ol.actions li { counter-increment: a; display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  ol.actions li:first-child { border-top: 0; padding-top: 2px; }
+  ol.actions li::before { content: counter(a); width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  ol.actions li.p2::before { background: var(--amber); } ol.actions li.p3::before { background: #9aa0a6; }
+  .a-title { font-weight: 650; } .a-detail { color: #3d4147; font-size: 13px; margin-top: 2px; }
+  .chip { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #f0ebe4; color: #5a4a3a; margin-right: 6px; vertical-align: 1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 6px 8px; border-bottom: 1px solid #f1ede6; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; background: #efe9e1; border-radius: 4px; overflow: hidden; min-width: 80px; }
+  .bar > span { display: block; height: 100%; }
+  .pill { font-size: 11px; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+  .pill.red { background: var(--red-bg); color: var(--red); } .pill.amber { background: var(--amber-bg); color: var(--amber); } .pill.green { background: var(--green-bg); color: var(--green); }
+  .lot-form { display: flex; gap: 8px; margin-bottom: 12px; }
+  .lot-form select, .lot-form input { flex: 1; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+  .lot-result { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fcfbf9; }
+  .lot-big { font-size: 22px; font-weight: 700; }
+  .muted { color: var(--muted); } .small { font-size: 12px; }
+  .bn { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .bn b { font-size: 14px; }
+  .issue { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+  .issue:first-child { border-top: 0; }
+  #login { position: fixed; inset: 0; background: rgba(30,20,20,.6); display: none; place-items: center; z-index: 10; }
+  #login form { background: #fff; padding: 24px; border-radius: 12px; width: 320px; display: grid; gap: 10px; }
+  #login input { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .banner { background: var(--amber-bg); color: #6d4a12; border: 1px solid #f0dcb4; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; }
+  .err { background: var(--red-bg); color: var(--red); padding: 10px 14px; border-radius: 8px; }
+  svg text { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--muted); }
+  .scroll { max-height: 330px; overflow: auto; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Sam's Monday Desk</h1>
+    <div class="sub">CrunchCo Distribution Center, Harrisburg PA &middot; <span id="asofLabel">loading&hellip;</span></div>
+  </div>
+  <div class="controls">
+    <label class="sub" for="asof">As of</label>
+    <input type="date" id="asof">
+    <button id="asofLive" title="Use today's date">Today</button>
+    <button id="refreshWeather">Refresh weather</button>
+    <button id="reload">Reload</button>
+  </div>
+</header>
+
+<main>
+  <div id="error"></div>
+  <section class="grid kpis" id="kpis"></section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Your Monday list <small>most urgent first</small></h2>
+      <ol class="actions" id="actions"></ol>
+    </div>
+    <div class="card">
+      <h2>Next lot to pick <small>first good lot, skips lots that expire within <span class="win">21</span> days</small></h2>
+      <div class="lot-form">
+        <select id="lotItem"></select>
+        <button class="primary" id="lotGo">Find lot</button>
+      </div>
+      <div id="lotResult" class="muted small">Pick an item to see which lot the packers should take.</div>
+      <h2 style="margin-top:18px">Pack first <small>next good lot for every item</small></h2>
+      <div class="scroll" style="max-height:260px"><table id="packFirst"></table></div>
+    </div>
+  </section>
+
+  <section class="grid halves">
+    <div class="card">
+      <h2>Suppliers <small>on-time = delivered by the committed date</small></h2>
+      <table id="suppliers"></table>
+    </div>
+    <div class="card">
+      <h2>What is holding baskets back <small>late + this week's store orders vs. good stock</small></h2>
+      <div id="bottlenecks"></div>
+    </div>
+  </section>
+
+  <section class="grid halves">
+    <div class="card">
+      <h2>Late store orders <small id="lateSummary"></small></h2>
+      <div class="tabs"><button class="on" data-tab="ready">Can ship today</button><button data-tab="blocked">Waiting for stock</button><button data-tab="stores">By store</button></div>
+      <div class="scroll"><table id="lateTable"></table></div>
+    </div>
+    <div class="card">
+      <h2>Stock that can't ship <small id="stockSummary"></small></h2>
+      <div class="tabs"><button class="on" data-stab="expired">Expired</button><button data-stab="soon">Expires within <span class="win">21</span> days</button></div>
+      <div class="scroll"><table id="stockTable"></table></div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Warehouse humidity <small id="humSource"></small></h2>
+      <div id="humBanner"></div>
+      <div id="humChart"></div>
+      <h2 style="margin-top:14px">Open issues in Supply Chain Orchestrator</h2>
+      <div id="issues"></div>
+    </div>
+    <div class="card">
+      <h2>Revenue by basket <small>all store orders in the snapshot</small></h2>
+      <table id="revenue"></table>
+      <h2 style="margin-top:18px">Baskets we can build now <small>from good stock</small></h2>
+      <table id="baskets"></table>
+    </div>
+  </section>
+</main>
+
+<div id="login">
+  <form id="loginForm">
+    <b>Sign in to Supply Chain Orchestrator</b>
+    <input id="u" placeholder="User" value="superuser" autocomplete="username">
+    <input id="p" type="password" placeholder="Password" autocomplete="current-password">
+    <div class="small muted">Demo container default: superuser / SYS</div>
+    <button class="primary" type="submit">Sign in</button>
+  </form>
+</div>
+
+<script>
+const API = '/api/monday';
+let auth = sessionStorage.getItem('mdAuth');
+let brief = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n, d = 0) => (n == null || isNaN(n)) ? '\u2013' : Number(n).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d});
+const money = (n) => '$' + fmt(n, 0);
+const day = (s) => s ? new Date(s.replace(' ', 'T')).toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'}) : '\u2013';
+
+async function call(path, opts = {}) {
+  if (!auth) { showLogin(); throw new Error('login'); }
+  const r = await fetch(API + path, {...opts, headers: {...(opts.headers || {}), 'Authorization': 'Basic ' + auth, 'Content-Type': 'application/json'}});
+  if (r.status === 401) { sessionStorage.removeItem('mdAuth'); auth = null; showLogin(); throw new Error('login'); }
+  const txt = await r.text();
+  let body; try { body = JSON.parse(txt); } catch (e) { throw new Error('Unexpected answer from ' + path + ': ' + txt.slice(0, 200)); }
+  if (!r.ok && r.status !== 404) throw new Error(body.summary || body.error || ('HTTP ' + r.status));
+  return body;
+}
+function showLogin() { $('login').style.display = 'grid'; $('p').focus(); }
+$('loginForm').onsubmit = (e) => {
+  e.preventDefault();
+  auth = btoa($('u').value + ':' + $('p').value);
+  sessionStorage.setItem('mdAuth', auth);
+  $('login').style.display = 'none';
+  load();
+};
+
+// KPI tiles: colour by the thresholds stored in the SCO KPI definition
+const higherIsBetter = new Set(['MondayDesk_SupplierOnTime']);
+function kpiClass(k) {
+  if (k.value == null || k.watching == null || k.watching === '') return '';
+  if (higherIsBetter.has(k.name)) return k.value < k.warning ? 'red' : k.value < k.watching ? 'amber' : 'green';
+  return k.value >= k.warning ? 'red' : k.value >= k.watching ? 'amber' : 'green';
+}
+function kpiText(k) {
+  if (k.value == null) return '\u2013';
+  if (k.valueType === 'percentage') return fmt(k.value) + '%';
+  if (k.name === 'MondayDesk_Revenue') return money(k.value);
+  return fmt(k.value);
+}
+function kpiNote(k) {
+  const d = k.details;
+  switch (k.name) {
+    case 'MondayDesk_SupplierOnTime': return d ? `${fmt(d.rawValue)} of ${fmt(d.baseValue)} deliveries on time` : '';
+    case 'MondayDesk_ExpiringInventory': return d ? `${fmt(d.rawValue)} of ${fmt(d.baseValue)} units` : '';
+    case 'MondayDesk_OverdueInbound': return 'supplier trucks past their ETA';
+    case 'MondayDesk_LateStoreOrders': return 'open orders past committed ship date';
+    case 'MondayDesk_DampHours': return `forecast hours \u2265 ${brief.humidityThreshold}% RH`;
+    case 'MondayDesk_Revenue': return 'store orders, Nov 20 \u2013 Jan 31';
+  }
+  return '';
+}
+
+function render() {
+  const b = brief;
+  const asof = new Date(b.asOf.replace(' ', 'T'));
+  $('asofLabel').textContent = asof.toLocaleString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+  $('asof').value = b.asOf.slice(0, 10);
+  document.querySelectorAll('.win').forEach(e => e.textContent = b.shipWindowDays);
+
+  $('kpis').innerHTML = b.kpis.map(k => `
+    <div class="card kpi ${kpiClass(k)}" title="${esc(k.description)} (SCO KPI ${esc(k.name)})">
+      <div class="label">${esc(k.label)}</div>
+      <div class="value">${kpiText(k)}</div>
+      <div class="note">${esc(kpiNote(k))}</div>
+    </div>`).join('');
+
+  $('actions').innerHTML = b.actions.map(a => `
+    <li class="p${a.priority}"><div><div class="a-title"><span class="chip">${esc(a.area)}</span>${esc(a.title)}</div><div class="a-detail">${esc(a.detail)}</div></div></li>`).join('')
+    || '<li><div>Nothing urgent. Enjoy the coffee.</div></li>';
+
+  // next lot picker
+  const items = b.stock.packFirst.map(p => p.item);
+  const allItems = [...new Set([...items, ...b.stock.expired.map(l => l.item), ...b.stock.closeToExpiry.map(l => l.item)])].sort();
+  const nameOf = {}; [...b.stock.packFirst, ...b.stock.expired, ...b.stock.closeToExpiry].forEach(l => nameOf[l.item] = l.name);
+  const cur = $('lotItem').value;
+  $('lotItem').innerHTML = allItems.map(i => `<option value="${esc(i)}">${esc(nameOf[i])} (${esc(i)})</option>`).join('');
+  if (cur) $('lotItem').value = cur;
+
+  $('packFirst').innerHTML = '<tr><th>Item</th><th>Lot</th><th class="num">Qty</th><th>Expires</th></tr>' +
+    b.stock.packFirst.map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.lot)}</td><td class="num">${fmt(l.quantity)}</td><td>${day(l.expires)} <span class="muted small">(${fmt(l.daysLeft)} d)</span></td></tr>`).join('');
+
+  $('suppliers').innerHTML = '<tr><th>Supplier</th><th>On time</th><th class="num">Avg days late</th><th class="num">On the road</th><th class="num">Past ETA</th></tr>' +
+    b.suppliers.map(s => {
+      const c = s.onTimePct < 60 ? 'var(--red)' : s.onTimePct < 75 ? 'var(--amber)' : 'var(--green)';
+      return `<tr><td>${esc(s.name)}</td>
+        <td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><span style="width:${s.onTimePct}%;background:${c}"></span></div><b>${fmt(s.onTimePct)}%</b></div>
+        <div class="muted small">${fmt(s.late)} late of ${fmt(s.delivered)}</div></td>
+        <td class="num">${fmt(s.avgDaysLate, 1)}</td><td class="num">${fmt(s.inTransit)}</td>
+        <td class="num">${s.overdue ? `<span class="pill red">${s.overdue}</span>` : '0'}</td></tr>`;
+    }).join('');
+
+  $('bottlenecks').innerHTML = b.bottlenecks.length ? b.bottlenecks.map(n => `
+    <div class="bn"><b>${esc(n.name)}</b> <span class="pill red">short ${fmt(n.shortfall)}</span>
+      <div class="small">Need ${fmt(n.needed)} \u00b7 good stock ${fmt(n.shippable)} (${fmt(n.onHand)} on hand incl. lots that can't ship)</div>
+      <div class="small muted">Blocks: ${esc(n.baskets.join(', '))}</div>
+      <table style="margin-top:6px"><tr><th>On the road from</th><th class="num">Units</th><th>Earliest ETA</th><th></th></tr>
+      ${n.inboundBySupplier.map(s => `<tr><td>${esc(s.supplier)}</td><td class="num">${fmt(s.quantity)}</td><td>${day(s.eta)}</td>
+        <td>${s.flag === 'overdue' ? `<span class="pill red">${fmt(s.daysOverdue)} d past ETA</span>` : s.flag === 'will be late' ? '<span class="pill amber">will be late</span>' : '<span class="pill green">on track</span>'}</td></tr>`).join('')
+        || '<tr><td colspan="4" class="muted">Nothing on the road: place an order</td></tr>'}
+      </table></div>`).join('') : '<div class="muted">Good stock covers every store order due this week.</div>';
+
+  $('lateSummary').textContent = `${b.lateOrders.count} orders, ${money(b.lateOrders.value)}`;
+  renderLate('ready');
+  $('stockSummary').textContent = `${fmt(b.stock.onHandUnits - b.stock.shippableUnits)} of ${fmt(b.stock.onHandUnits)} units`;
+  renderStock('expired');
+
+  renderHumidity();
+
+  $('issues').innerHTML = b.issues.length ? b.issues.map(i => `
+    <div class="issue"><div><span class="chip">${esc(i.category || 'Issue')}</span><b>${esc(i.description)}</b>
+      <div class="small muted">${esc(i.uid)} \u00b7 severity ${esc(i.severity)} \u00b7 ${esc(i.status)}</div></div>
+      <button data-close="${esc(i.id)}">Mark handled</button></div>`).join('') : '<div class="muted small">No open issues.</div>';
+  document.querySelectorAll('[data-close]').forEach(btn => btn.onclick = async () => {
+    btn.disabled = true;
+    await call(`/issues/${btn.dataset.close}/close`, {method: 'POST', body: JSON.stringify({note: 'Handled by Sam from the Monday Desk'})});
+    load();
+  });
+
+  const maxRev = Math.max(...b.revenue.map(r => r.revenue));
+  $('revenue').innerHTML = '<tr><th>Basket</th><th></th><th class="num">Revenue</th><th class="num">Units</th></tr>' +
+    b.revenue.map(r => `<tr><td>${esc(r.name)}</td><td style="width:35%"><div class="bar"><span style="width:${100 * r.revenue / maxRev}%;background:var(--blue)"></span></div></td>
+      <td class="num">${money(r.revenue)}</td><td class="num">${fmt(r.units)}</td></tr>`).join('');
+
+  $('baskets').innerHTML = '<tr><th>Basket</th><th class="num">Can build</th><th class="num">Late</th><th class="num">Due this week</th><th>Limited by</th></tr>' +
+    b.baskets.map(k => `<tr><td>${esc(k.name)}</td><td class="num"><b>${fmt(k.buildable)}</b></td><td class="num">${fmt(k.lateUnits)}</td>
+      <td class="num">${fmt(k.dueThisWeekUnits)}</td><td>${k.shortParts.length ? `<span class="pill red">${esc(k.shortParts.join(', '))}</span>` : `<span class="muted small">${esc(k.limitingName)}</span>`}</td></tr>`).join('');
+}
+
+function renderLate(tab) {
+  const b = brief.lateOrders;
+  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === tab));
+  if (tab === 'stores') {
+    $('lateTable').innerHTML = '<tr><th>Store</th><th class="num">Late orders</th><th class="num">Value</th><th class="num">Oldest (days)</th></tr>' +
+      b.byStore.map(s => `<tr><td>${esc(s.store)}</td><td class="num">${s.orders}</td><td class="num">${money(s.value)}</td><td class="num">${fmt(s.oldestDaysLate)}</td></tr>`).join('');
+    return;
+  }
+  const rows = tab === 'ready' ? b.readyToShip : b.blocked;
+  const total = tab === 'ready' ? b.readyCount : b.blockedCount;
+  $('lateTable').innerHTML = `<tr><th>Store</th><th>Baskets</th><th class="num">Days late</th><th class="num">Value</th>${tab === 'blocked' ? '<th>Waiting for</th>' : ''}</tr>` +
+    rows.map(o => `<tr><td>${esc(o.store)}</td><td>${o.baskets.map(x => `${x.units}\u00d7 ${esc(x.name)}`).join('<br>')}</td>
+      <td class="num">${fmt(o.daysLate)}</td><td class="num">${money(o.value)}</td>${tab === 'blocked' ? `<td><span class="pill red">${esc((o.missing || []).join(', '))}</span></td>` : ''}</tr>`).join('') +
+    (total > rows.length ? `<tr><td colspan="5" class="muted small">\u2026and ${total - rows.length} more</td></tr>` : '');
+}
+function renderStock(tab) {
+  const s = brief.stock;
+  document.querySelectorAll('[data-stab]').forEach(x => x.classList.toggle('on', x.dataset.stab === tab));
+  const rows = tab === 'expired' ? s.expired : s.closeToExpiry;
+  $('stockTable').innerHTML = '<tr><th>Item</th><th>Lot</th><th class="num">Qty</th><th>Expires</th></tr>' +
+    rows.map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.lot)}</td><td class="num">${fmt(l.quantity)}</td>
+      <td>${day(l.expires)} <span class="pill ${l.daysLeft < 0 ? 'red' : 'amber'}">${l.daysLeft < 0 ? fmt(-l.daysLeft) + ' d ago' : 'in ' + fmt(l.daysLeft) + ' d'}</span></td></tr>`).join('');
+}
+document.querySelectorAll('[data-tab]').forEach(x => x.onclick = () => renderLate(x.dataset.tab));
+document.querySelectorAll('[data-stab]').forEach(x => x.onclick = () => renderStock(x.dataset.stab));
+
+function renderHumidity() {
+  const h = brief.humidity, thr = brief.humidityThreshold;
+  $('humSource').textContent = h.source ? `${h.source === 'sample' ? 'sample storm forecast (weather service unreachable)' : 'Open-Meteo forecast'} \u00b7 fetched ${h.fetchedAt || ''}` : '';
+  $('humBanner').innerHTML = h.spells.length
+    ? h.spells.map(s => `<div class="banner"><b>Damp air ${day(s.start)} ${s.start.slice(11, 16)}</b>: up to ${fmt(s.peakRH)}% for ${s.hours} hours. Move cookies, candy canes, peppermint bark and popcorn away from the dock doors.</div>`).join('')
+    : '';
+  const pts = h.readings;
+  if (!pts.length) { $('humChart').innerHTML = '<div class="muted">No forecast yet. Click "Refresh weather".</div>'; return; }
+  const W = 720, H = 200, L = 34, R = 8, T = 10, B = 26;
+  const t0 = new Date(pts[0].t.replace(' ', 'T')).getTime(), t1 = new Date(pts[pts.length - 1].t.replace(' ', 'T')).getTime();
+  const x = (t) => L + (W - L - R) * (new Date(t.replace(' ', 'T')).getTime() - t0) / Math.max(1, t1 - t0);
+  const y = (v) => T + (H - T - B) * (1 - v / 100);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + x(p.t).toFixed(1) + ',' + y(p.rh).toFixed(1)).join(' ');
+  const area = line + ` L${x(pts[pts.length - 1].t).toFixed(1)},${y(0)} L${x(pts[0].t).toFixed(1)},${y(0)} Z`;
+  const now = Date.now();
+  const nowX = (now >= t0 && now <= t1) ? L + (W - L - R) * (now - t0) / (t1 - t0) : null;
+  const days = []; for (let d = new Date(t0); d.getTime() <= t1; d = new Date(d.getTime() + 864e5)) { const m = new Date(d); m.setHours(0, 0, 0, 0); if (m.getTime() >= t0) days.push(m); }
+  const damp = pts.filter(p => p.rh >= thr);
+  $('humChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Relative humidity forecast">
+    ${[0, 25, 50, 75, 100].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#efe9e1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('')}
+    ${days.map(d => `<line x1="${x(d.toISOString().slice(0, 16).replace('T', ' '))}" x2="${x(d.toISOString().slice(0, 16).replace('T', ' '))}" y1="${T}" y2="${H - B}" stroke="#efe9e1"/>`).join('')}
+    ${pts.filter((p, i) => p.t.slice(11, 13) === '12').map(p => `<text x="${x(p.t)}" y="${H - 8}" text-anchor="middle">${day(p.t)}</text>`).join('')}
+    ${damp.map(p => `<rect x="${(x(p.t) - 3).toFixed(1)}" y="${T}" width="6" height="${H - T - B}" fill="#fdf0d8"/>`).join('')}
+    <path d="${area}" fill="#e4eef6"/><path d="${line}" fill="none" stroke="var(--blue)" stroke-width="2"/>
+    <line x1="${L}" x2="${W - R}" y1="${y(thr)}" y2="${y(thr)}" stroke="var(--red)" stroke-dasharray="4 4"/>
+    <text x="${W - R}" y="${y(thr) - 4}" text-anchor="end" style="fill:var(--red)">stale risk ${thr}%</text>
+    ${nowX ? `<line x1="${nowX}" x2="${nowX}" y1="${T}" y2="${H - B}" stroke="#1f2328" stroke-width="1"/><text x="${nowX + 4}" y="${T + 10}">now</text>` : ''}
+  </svg>`;
+}
+
+async function findLot() {
+  const item = $('lotItem').value;
+  if (!item) return;
+  $('lotResult').innerHTML = 'Looking\u2026';
+  const r = await call('/nextlot/' + encodeURIComponent(item));
+  if (!r.found) { $('lotResult').innerHTML = `<div class="err">${esc(r.message)}</div>`; return; }
+  const skipped = r.skipped.length ? `<div class="small" style="margin-top:8px">Skipped: ${r.skipped.map(s => `${esc(s.lot)} (${fmt(s.quantity)}, ${esc(s.reason)})`).join('; ')}</div>` : '';
+  $('lotResult').innerHTML = r.nextLot ? `<div class="lot-result">
+      <div class="muted small">${esc(r.name)} \u00b7 pick from</div>
+      <div class="lot-big">${esc(r.nextLot.lot)}</div>
+      <div>${fmt(r.nextLot.quantity)} units \u00b7 expires ${day(r.nextLot.expires)} (${fmt(r.nextLot.daysLeft)} days left)</div>${skipped}
+      <div class="small muted" style="margin-top:6px">API: GET /api/monday/nextlot/${esc(r.item)}</div></div>`
+    : `<div class="err">${esc(r.message)}</div>${skipped}`;
+}
+$('lotGo').onclick = () => findLot().catch(showError);
+$('lotItem').onchange = () => findLot().catch(showError);
+
+function showError(e) { if (e.message !== 'login') $('error').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+
+async function load() {
+  $('error').innerHTML = '';
+  try { brief = await call('/brief'); render(); } catch (e) { showError(e); }
+}
+$('reload').onclick = load;
+$('refreshWeather').onclick = async () => {
+  $('refreshWeather').disabled = true;
+  try { await call('/humidity/refresh', {method: 'POST'}); await load(); } catch (e) { showError(e); }
+  $('refreshWeather').disabled = false;
+};
+$('asof').onchange = async () => {
+  try { await call('/asof', {method: 'POST', body: JSON.stringify({asOf: $('asof').value + ' 08:00:00'})}); await load(); } catch (e) { showError(e); }
+};
+$('asofLive').onclick = async () => {
+  try { await call('/asof', {method: 'POST', body: JSON.stringify({asOf: 'live'})}); await load(); } catch (e) { showError(e); }
+};
+load();
+</script>
+</body>
+</html>
