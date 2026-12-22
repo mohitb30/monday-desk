@@ -127,11 +127,11 @@ Rules worth knowing:
 | Complete the Survey | | |
 | First Article on Developer Community | | |
 | Second Article on Developer Community | | |
-| Video | | |
+| Video | 2-minute demo of Sam's Monday-morning routine in the running app: https://youtu.be/v6ffq-AqaNQ | + |
 
 ## Author
 
-Mohit Babel
+Mohit Babel. I designed and directed the project and made the product decisions. I used Claude (Anthropic) as an AI coding assistant to write and test the code.
 
 ## License
 
