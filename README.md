@@ -124,7 +124,7 @@ Rules worth knowing:
 | Online Demo | | |
 | Implement an InterSystems Community Idea | | |
 | Find a Bug in Supply Chain Orchestrator | | |
-| Complete the Survey | | |
+| Complete the Survey | Completed on 22 Dec 2026 ([contest survey](https://forms.cloud.microsoft/r/AGuRKF5Jpn)); the project link was entered in the form | + |
 | First Article on Developer Community | | |
 | Second Article on Developer Community | | |
 | Video | 2-minute demo of Sam's Monday-morning routine in the running app: https://youtu.be/v6ffq-AqaNQ | + |
