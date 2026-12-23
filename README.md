@@ -123,7 +123,7 @@ Rules worth knowing:
 | IPM Package Deployment | | |
 | Online Demo | | |
 | Implement an InterSystems Community Idea | | |
-| Find a Bug in Supply Chain Orchestrator | | |
+| Find a Bug in Supply Chain Orchestrator | Three reproducible bugs reported in sco-bug-reports: [#122](https://github.com/intersystems-community/sco-bug-reports/issues/122) (Numeric values silently rounded to two decimals), [#123](https://github.com/intersystems-community/sco-bug-reports/issues/123) (Data API search cannot find a value that contains a comma), [#124](https://github.com/intersystems-community/sco-bug-reports/issues/124) (a required attribute added to an object with records blocks PATCH) | + |
 | Complete the Survey | Completed on 22 Dec 2026 ([contest survey](https://forms.cloud.microsoft/r/AGuRKF5Jpn)); the project link was entered in the form | + |
 | First Article on Developer Community | | |
 | Second Article on Developer Community | | |
