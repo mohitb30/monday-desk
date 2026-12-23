@@ -6,6 +6,8 @@
 
 Demo video (2 minutes): https://youtu.be/v6ffq-AqaNQ
 
+Live demo: https://monday-desk.developer.iris-cloud.app/monday/index.html (user `judge`, password `Baskets-2026`)
+
 
 
 ## Why Sam would use it on Monday
@@ -121,7 +123,7 @@ Rules worth knowing:
 | Embedded Python | `Loader.cls` (CSV load), `Desk.cls` (Monday list, BOM explosion, next-lot API), `Humidity/Feed.cls` (weather fetch, SCO issues) | + |
 | Docker Container Usage | `Dockerfile`, `docker-compose.yml`, see "How to run" | + |
 | IPM Package Deployment | | |
-| Online Demo | | |
+| Online Demo | Running on InterSystems Developer Cloud: https://monday-desk.developer.iris-cloud.app/monday/index.html (replace the prefilled user with `judge`, password `Baskets-2026`) | + |
 | Implement an InterSystems Community Idea | | |
 | Find a Bug in Supply Chain Orchestrator | Three reproducible bugs reported in sco-bug-reports: [#122](https://github.com/intersystems-community/sco-bug-reports/issues/122) (Numeric values silently rounded to two decimals), [#123](https://github.com/intersystems-community/sco-bug-reports/issues/123) (Data API search cannot find a value that contains a comma), [#124](https://github.com/intersystems-community/sco-bug-reports/issues/124) (a required attribute added to an object with records blocks PATCH) | + |
 | Complete the Survey | Completed on 22 Dec 2026 ([contest survey](https://forms.cloud.microsoft/r/AGuRKF5Jpn)); the project link was entered in the form | + |
